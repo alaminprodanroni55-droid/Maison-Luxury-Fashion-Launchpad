@@ -53,14 +53,20 @@ ol,ul{padding:0;list-style:none}
 .btn-sm{min-height:42px;padding:0 1.2rem;font-size:.9375rem}
 
 /* ───────── Nav ───────── */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background-color .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background-color .3s,border-color .3s,backdrop-filter .3s,transform .35s cubic-bezier(.2,.8,.2,1);border-bottom:1px solid transparent}
 .nav.scrolled{background:rgba(13,13,13,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:var(--line)}
+.nav.nav-hidden{transform:translateY(-103%)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav-cta{display:flex;align-items:center;gap:.7rem}
 .brand{display:inline-flex;align-items:center;min-height:44px;font:400 1.45rem/1 var(--serif);letter-spacing:.32em;text-decoration:none;font-variation-settings:"opsz" 72,"SOFT" 0,"wght" 400}
 .nav-links{display:flex;gap:2.2rem}
 .nav-links a{font-size:.9375rem;color:var(--mute);text-decoration:none;transition:color .2s}
 .nav-links a:hover{color:var(--bone)}
-@media (max-width:820px){.nav-links{display:none}}
+@media (max-width:820px){
+  .nav-links{display:none}
+  .nav-in{height:auto;min-height:72px;padding-block:.6rem;flex-wrap:wrap}
+  .nav-cta{flex-direction:column;align-items:flex-end;gap:.45rem;padding-block:.4rem}
+}
 
 /* ───────── Hero ───────── */
 .hero{position:relative;padding:clamp(120px,16vh,170px) 0 clamp(56px,8vw,110px);overflow:hidden;isolation:isolate}
@@ -185,7 +191,7 @@ footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);
       <a href="#included">What you get</a>
       <a href="#gallery">Screenshots</a>
     </nav>
-    <div style="display:flex;align-items:center;gap:.7rem">
+    <div class="nav-cta">
       <a class="btn btn-ghost btn-sm" href="https://maison-luxury-fashion-one.vercel.app/login">Admin panel</a>
       <a class="btn btn-solid btn-sm" href="https://maison-luxury-fashion-one.vercel.app/">Live demo</a>
     </div>
@@ -389,9 +395,25 @@ footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);
     }).join(' ');
   });
 
-  /* Nav background after scroll */
+  /* Nav background after scroll; hides scrolling down, returns scrolling up.
+     Kept pinned briefly after an in-page anchor click so it doesn't run away
+     while the browser is smooth-scrolling to the target section. */
   var nav = document.getElementById('nav');
-  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 24); }
+  var lastY = window.scrollY;
+  var pinNav = false;
+  [].slice.call(document.querySelectorAll('.nav-links a')).forEach(function(a){
+    a.addEventListener('click', function(){
+      pinNav = true;
+      setTimeout(function(){ pinNav = false; }, 1200);
+    });
+  });
+  function onScroll(){
+    var y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 24);
+    if(!reduce) nav.classList.toggle('nav-hidden', !pinNav && y > 140 && y > lastY);
+    else nav.classList.remove('nav-hidden');
+    lastY = y;
+  }
   onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
 
   /* Hero card parallax, eased toward the pointer */
