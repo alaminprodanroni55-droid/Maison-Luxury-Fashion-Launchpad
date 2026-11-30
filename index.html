@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maison – Luxury fashion e-commerce platform</title>
 <meta name="description" content="Maison is a full-stack luxury fashion store built with Next.js 15: 360° and AR product pages, Stripe checkout, English, Bengali and Arabic with RTL, a PWA and a 30+ tab admin.">
-<meta name="theme-color" content="#0B1647">
+<meta name="theme-color" content="#0D0D0D">
 <meta property="og:title" content="Maison – Luxury fashion e-commerce platform">
 <meta property="og:description" content="Storefront, checkout and a 30+ tab admin in one Next.js 15 codebase.">
 <meta property="og:image" content="assets/Gallery.webp">
@@ -18,14 +18,14 @@
 <style>
 /* ───────── Tokens ───────── */
 :root{
-  --ink:#060E33;
-  --cobalt:#0B1647;
-  --cobalt-2:#13216B;
-  --bone:#F3EEE4;
-  --mute:#A9B2D6;
-  --bronze:#C29356;
-  --bronze-2:#E0B985;
-  --line:rgba(243,238,228,.14);
+  --ink:#0D0D0D;
+  --cobalt:#0D0D0D;
+  --cobalt-2:#141414;
+  --bone:#F9FAFB;
+  --mute:#9CA3AF;
+  --bronze:#A37F4E;
+  --bronze-2:#C5A880;
+  --line:#262626;
   --serif:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --wrap:1240px;
@@ -46,15 +46,15 @@ ol,ul{padding:0;list-style:none}
 
 /* ───────── Buttons ───────── */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:0 1.6rem;border-radius:999px;font:500 1rem/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,border-color .25s,color .25s,box-shadow .25s}
-.btn-solid{background:var(--bronze);color:#1A1204;box-shadow:0 10px 30px -10px rgba(194,147,86,.7)}
-.btn-solid:hover{background:var(--bronze-2);transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(224,185,133,.75)}
+.btn-solid{background:var(--bronze);color:#1A1204;box-shadow:0 10px 30px -10px rgba(163,127,78,.7)}
+.btn-solid:hover{background:var(--bronze-2);transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(197,168,128,.75)}
 .btn-ghost{border-color:var(--line);color:var(--bone);background:transparent}
 .btn-ghost:hover{border-color:var(--bronze-2);color:var(--bronze-2)}
 .btn-sm{min-height:42px;padding:0 1.2rem;font-size:.9375rem}
 
 /* ───────── Nav ───────── */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background-color .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
-.nav.scrolled{background:rgba(7,14,51,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:var(--line)}
+.nav.scrolled{background:rgba(13,13,13,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{display:inline-flex;align-items:center;min-height:44px;font:400 1.45rem/1 var(--serif);letter-spacing:.32em;text-decoration:none;font-variation-settings:"opsz" 72,"SOFT" 0,"wght" 400}
 .nav-links{display:flex;gap:2.2rem}
@@ -64,7 +64,7 @@ ol,ul{padding:0;list-style:none}
 
 /* ───────── Hero ───────── */
 .hero{position:relative;padding:clamp(120px,16vh,170px) 0 clamp(56px,8vw,110px);overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;z-index:-1;width:70vmax;height:70vmax;right:-22vmax;top:-18vmax;background:radial-gradient(closest-side,rgba(194,147,86,.34),rgba(194,147,86,0) 70%);animation:drift 22s ease-in-out infinite alternate}
+.hero::before{content:"";position:absolute;z-index:-1;width:70vmax;height:70vmax;right:-22vmax;top:-18vmax;background:radial-gradient(closest-side,rgba(163,127,78,.34),rgba(163,127,78,0) 70%);animation:drift 22s ease-in-out infinite alternate}
 .hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
 @keyframes drift{to{transform:translate3d(-9vmax,7vmax,0) scale(1.08)}}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -123,7 +123,7 @@ h2.title{font-family:var(--serif);font-size:clamp(2rem,4.2vw,3.5rem);line-height
 }
 
 /* ───────── Statement ───────── */
-.statement-sec{padding-block:clamp(64px,9vw,130px);border-block:1px solid var(--line);background:linear-gradient(180deg,var(--ink),var(--cobalt))}
+.statement-sec{padding-block:clamp(64px,9vw,130px);border-block:1px solid var(--line);background:linear-gradient(180deg,var(--ink),var(--cobalt-2))}
 .statement{font-family:var(--serif);font-size:clamp(1.9rem,4.6vw,4rem);line-height:1.18;letter-spacing:-.018em;font-weight:340;font-variation-settings:"opsz" 144,"SOFT" 30,"wght" 340;max-width:22ch}
 .statement b{font-weight:inherit;font-style:italic;color:var(--bronze-2);font-variant-numeric:tabular-nums}
 
@@ -153,17 +153,17 @@ h2.title{font-family:var(--serif);font-size:clamp(2rem,4.2vw,3.5rem);line-height
 .shot:hover{transform:translateY(-6px)}
 .shot img{height:clamp(240px,34vw,430px);width:auto;max-width:none}
 dialog#lb{border:0;padding:0;background:transparent;max-width:min(94vw,1400px);max-height:92vh;overflow:visible}
-dialog#lb::backdrop{background:rgba(3,7,28,.88);backdrop-filter:blur(6px)}
+dialog#lb::backdrop{background:rgba(13,13,13,.88);backdrop-filter:blur(6px)}
 dialog#lb img{max-height:88vh;width:auto;margin:auto;border-radius:14px;box-shadow:0 40px 100px rgba(0,0,0,.6)}
 dialog#lb button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bronze);color:#1A1204;font-size:1.4rem;cursor:pointer}
 
 /* ───────── Final CTA ───────── */
 .final{position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(88px,12vw,180px);text-align:left}
-.final::before{content:"";position:absolute;z-index:-1;width:60vmax;height:60vmax;left:-15vmax;bottom:-35vmax;background:radial-gradient(closest-side,rgba(194,147,86,.3),rgba(194,147,86,0) 70%)}
+.final::before{content:"";position:absolute;z-index:-1;width:60vmax;height:60vmax;left:-15vmax;bottom:-35vmax;background:radial-gradient(closest-side,rgba(163,127,78,.3),rgba(163,127,78,0) 70%)}
 .final h2{font-family:var(--serif);font-size:clamp(3rem,9vw,8rem);line-height:.98;letter-spacing:-.03em;font-weight:340;font-variation-settings:"opsz" 144,"SOFT" 30,"wght" 340}
 .final p{margin-top:1.75rem;max-width:34rem;color:var(--mute)}
 .final .cta-row{animation:none}
-.final code{font:500 .95em var(--sans);color:var(--bone);background:rgba(243,238,228,.08);padding:.1em .45em;border-radius:6px;white-space:nowrap}
+.final code{font:500 .95em var(--sans);color:var(--bone);background:rgba(255,255,255,.08);padding:.1em .45em;border-radius:6px;white-space:nowrap}
 
 footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);font-size:.9375rem}
 .foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
@@ -355,7 +355,7 @@ footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);
         <a class="btn btn-solid" href="https://maison-luxury-fashion-one.vercel.app/">Open live demo</a>
         <a class="btn btn-ghost" href="https://maison-luxury-fashion-one.vercel.app/login">Admin panel</a>
       </div>
-      <div class="demo-access" style="margin-top:2rem;padding:1.5rem 1.75rem;border:1px solid var(--line);border-radius:18px;background:rgba(11,22,71,.45);text-align:left">
+      <div class="demo-access" style="margin-top:2rem;padding:1.5rem 1.75rem;border:1px solid var(--line);border-radius:18px;background:rgba(20,20,20,.5);text-align:left">
         <span style="font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze);font-weight:700;display:block;margin-bottom:.5rem">One-click demo access</span>
         <p style="margin:0 0 .6rem;color:var(--mute);font-size:.86rem;line-height:1.55">No typing required. Open the demo and press a button to sign in instantly as any role and explore the full software, including the admin panel:</p>
         <ul style="margin:0;padding-left:1.1rem;color:var(--mute);font-size:.86rem;line-height:1.7">
