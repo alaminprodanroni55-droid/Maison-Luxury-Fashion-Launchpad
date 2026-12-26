@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAISON — Luxury Fashion eCommerce Theme (Next.js 15, Stripe, PWA)</title>
+<meta name="description" content="MAISON is a production-grade luxury fashion eCommerce theme: Next.js 15, Stripe checkout, 360° & AR product view, an AI stylist, English/Bengali/Arabic with RTL, a PWA and a 30+ module admin console.">
+<meta name="theme-color" content="#0D0D0D">
+<meta property="og:title" content="MAISON — Luxury Fashion eCommerce Theme (Next.js 15, Stripe, PWA)">
+<meta property="og:description" content="Storefront, AI stylist, checkout and a 30+ module admin console in one Next.js 15 codebase.">
+<meta property="og:image" content="assets/mobile-features.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1647'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C29356'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,100..900,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+
+<style>
+/* ───────── Tokens ───────── */
+:root{
+  --ink:#0D0D0D;
+  --cobalt:#0D0D0D;
+  --cobalt-2:#141414;
+  --bone:#F9FAFB;
+  --mute:#9CA3AF;
+  --bronze:#A37F4E;
+  --bronze-2:#C5A880;
+  --line:#262626;
+  --serif:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --wrap:1240px;
+  --gutter:clamp(20px,4vw,48px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;overflow-x:clip;max-width:100vw;background:var(--cobalt);color:var(--bone);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance}
+ol,ul{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--bronze-2);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.serif{font-family:var(--serif)}
+
+/* ───────── Buttons ───────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:0 1.6rem;border-radius:999px;font:500 1rem/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,border-color .25s,color .25s,box-shadow .25s}
+.btn-solid{background:var(--bronze);color:#1A1204;box-shadow:0 10px 30px -10px rgba(163,127,78,.7)}
+.btn-solid:hover{background:var(--bronze-2);transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(197,168,128,.75)}
+.btn-ghost{border-color:var(--line);color:var(--bone);background:transparent}
+.btn-ghost:hover{border-color:var(--bronze-2);color:var(--bronze-2)}
+.btn-sm{min-height:42px;padding:0 1.2rem;font-size:.9375rem}
+
+/* ───────── Nav ───────── */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background-color .3s,border-color .3s,backdrop-filter .3s,transform .35s cubic-bezier(.2,.8,.2,1);border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(13,13,13,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:var(--line)}
+.nav.nav-hidden{transform:translateY(-103%)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav-cta{display:flex;align-items:center;gap:.7rem}
+.brand{display:inline-flex;align-items:center;min-height:44px;font:400 1.45rem/1 var(--serif);letter-spacing:.32em;text-decoration:none;font-variation-settings:"opsz" 72,"SOFT" 0,"wght" 400}
+.nav-links{display:flex;gap:2.2rem}
+.nav-links a{font-size:.9375rem;color:var(--mute);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--bone)}
+@media (max-width:820px){
+  .nav-links{display:none}
+  .nav-in{height:auto;min-height:72px;padding-block:.6rem;flex-wrap:wrap}
+  .nav-cta{flex-direction:row;align-items:center;gap:.45rem;padding-block:.4rem}
+}
+
+/* ───────── Hero ───────── */
+.hero{position:relative;padding:clamp(120px,16vh,170px) 0 clamp(56px,8vw,110px);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;width:70vmax;height:70vmax;right:-22vmax;top:-18vmax;background:radial-gradient(closest-side,rgba(163,127,78,.34),rgba(163,127,78,0) 70%);animation:drift 22s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+@keyframes drift{to{transform:translate3d(-9vmax,7vmax,0) scale(1.08)}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+h1.display{font-family:var(--serif);font-size:clamp(2.5rem,4.9vw,4.5rem);line-height:1.05;letter-spacing:-.022em;font-weight:360;font-variation-settings:"opsz" 144,"SOFT" 30,"wght" 360;animation:settle 2s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes settle{from{font-variation-settings:"opsz" 144,"SOFT" 100,"wght" 150}}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*70ms + 150ms)}
+@keyframes rise{from{transform:translateY(108%)}}
+.lede{margin-top:1.75rem;max-width:34rem;color:var(--mute);font-size:1.1875rem;animation:fade 1s .9s both}
+.cta-row{margin-top:2.25rem;display:flex;flex-wrap:wrap;gap:.9rem;animation:fade 1s 1.05s both}
+@keyframes fade{from{opacity:0}}
+.stack-line{margin-top:3rem;display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;font-size:.9375rem;color:var(--mute);animation:fade 1s 1.2s both}
+
+.stage{position:relative;aspect-ratio:1/.94;--mx:0px;--my:0px}
+.card{position:absolute;width:66%;border-radius:16px;overflow:hidden;background:#EFE9DD;box-shadow:0 50px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.1);transform:translate3d(calc(var(--mx)*var(--d)),calc(var(--my)*var(--d)),0) rotate(var(--r));will-change:transform;animation:deal 1.5s cubic-bezier(.16,.86,.2,1) backwards;animation-delay:var(--delay)}
+.card img{width:100%;display:block}
+.card.c1{--d:.5;--r:3deg;top:0;right:0;z-index:1;--delay:.5s}
+.card.c2{--d:1;--r:-2.5deg;top:20%;right:20%;z-index:2;--delay:.7s}
+.card.c3{--d:1.7;--r:1.5deg;bottom:0;left:0;z-index:3;--delay:.9s}
+@keyframes deal{from{opacity:0;transform:translate3d(0,120px,0) rotate(0deg) scale(.9)}}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .stage{margin-top:1rem}
+}
+
+/* ───────── Section basics ───────── */
+.block{padding-block:clamp(72px,10vw,150px)}
+h2.title{font-family:var(--serif);font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.08;letter-spacing:-.018em;font-weight:360;font-variation-settings:"opsz" 120,"SOFT" 30,"wght" 360;max-width:20ch}
+.sub{margin-top:1.25rem;max-width:36rem;color:var(--mute)}
+
+/* ───────── Showcase (sticky) ───────── */
+.showcase-head{margin-bottom:clamp(24px,4vw,56px)}
+.showcase-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(32px,6vw,96px);align-items:start}
+.step{min-height:min(78vh,640px);display:flex;flex-direction:column;justify-content:center;padding-block:2rem;transition:opacity .5s}
+.js .step{opacity:.28}
+.js .step.on{opacity:1}
+.step h3{font-family:var(--serif);font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.15;letter-spacing:-.012em;font-weight:380;font-variation-settings:"opsz" 72,"SOFT" 30,"wght" 380;max-width:18ch}
+.step p{margin-top:1rem;max-width:30rem;color:var(--mute)}
+.step ul{margin-top:1.5rem;max-width:30rem;border-top:1px solid var(--line)}
+.step li{padding:.75rem 0;border-bottom:1px solid var(--line);font-size:1rem}
+.step-img{display:none;margin-top:1.75rem;border-radius:14px;box-shadow:0 30px 60px -25px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1)}
+.stage-wrap{position:sticky;top:88px;height:min(calc(100vh - 112px),820px);display:flex;flex-direction:column;justify-content:center;gap:1.25rem}
+.frame{display:grid;border-radius:18px;overflow:hidden;background:#EFE9DD;box-shadow:0 60px 110px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1)}
+.frame img{grid-area:1/1;width:100%;height:100%;aspect-ratio:1345/840;object-fit:cover;object-position:top;opacity:0;transform:scale(1.045);transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.frame img.on{opacity:1;transform:none}
+.dots{display:flex;gap:.55rem}
+.dots button{width:34px;height:4px;padding:0;border:0;border-radius:4px;background:var(--line);cursor:pointer;position:relative;transition:background-color .3s,width .3s}
+.dots button::after{content:"";position:absolute;inset:-12px -2px}
+.dots button.on{background:var(--bronze);width:56px}
+@media (max-width:900px){
+  .showcase-grid{grid-template-columns:1fr}
+  .stage-wrap{display:none}
+  .step{min-height:0;padding-block:2.5rem;border-top:1px solid var(--line)}
+  .js .step{opacity:1}
+  .step-img{display:block}
+}
+
+/* ───────── Statement ───────── */
+.statement-sec{padding-block:clamp(64px,9vw,130px);border-block:1px solid var(--line);background:linear-gradient(180deg,var(--ink),var(--cobalt-2))}
+.statement{font-family:var(--serif);font-size:clamp(1.9rem,4.6vw,4rem);line-height:1.18;letter-spacing:-.018em;font-weight:340;font-variation-settings:"opsz" 144,"SOFT" 30,"wght" 340;max-width:22ch}
+.statement b{font-weight:inherit;font-style:italic;color:var(--bronze-2);font-variant-numeric:tabular-nums}
+
+/* ───────── Inclusions ───────── */
+.incl-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
+.incl dl{border-top:1px solid var(--line)}
+.incl .row{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.incl dt{font-family:var(--serif);font-size:1.3rem;font-variation-settings:"opsz" 48,"SOFT" 30,"wght" 400}
+.incl dd{color:var(--mute);max-width:40rem}
+@media (max-width:900px){
+  .incl-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .incl .row{grid-template-columns:1fr;gap:.35rem}
+}
+
+/* ───────── Gallery ───────── */
+.gal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:2.5rem}
+.gal-ctl{display:flex;gap:.6rem}
+.gal-ctl button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--bone);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,color .2s}
+.gal-ctl button:hover{border-color:var(--bronze-2);color:var(--bronze-2)}
+.gal-ctl svg{width:20px;height:20px}
+.track{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) 1.5rem max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));scrollbar-width:thin;scrollbar-color:var(--bronze) transparent;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{height:6px}
+.track::-webkit-scrollbar-thumb{background:var(--bronze);border-radius:6px}
+.shot{flex:0 0 auto;scroll-snap-align:center;border:0;padding:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.shot:hover{transform:translateY(-6px)}
+.shot img{height:clamp(240px,34vw,430px);width:auto;max-width:none;display:block}
+@media (max-width:640px){.shot img{width:86vw;height:auto}}
+dialog#lb{border:0;padding:0;background:transparent;max-width:min(94vw,1400px);max-height:92vh;overflow:visible}
+dialog#lb::backdrop{background:rgba(13,13,13,.88);backdrop-filter:blur(6px)}
+dialog#lb img{max-height:88vh;width:auto;margin:auto;border-radius:14px;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+dialog#lb button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bronze);color:#1A1204;font-size:1.4rem;cursor:pointer}
+
+/* ───────── Final CTA ───────── */
+.final{position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(88px,12vw,180px);text-align:left}
+.final::before{content:"";position:absolute;z-index:-1;width:60vmax;height:60vmax;left:-15vmax;bottom:-35vmax;background:radial-gradient(closest-side,rgba(163,127,78,.3),rgba(163,127,78,0) 70%)}
+.final h2{font-family:var(--serif);font-size:clamp(3rem,9vw,8rem);line-height:.98;letter-spacing:-.03em;font-weight:340;font-variation-settings:"opsz" 144,"SOFT" 30,"wght" 340}
+.final p{margin-top:1.75rem;max-width:34rem;color:var(--mute)}
+.final .cta-row{animation:none}
+.final code{font:500 .95em var(--sans);color:var(--bone);background:rgba(255,255,255,.08);padding:.1em .45em;border-radius:6px;white-space:nowrap}
+
+footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);font-size:.9375rem}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+
+<style>
+/* Subtle premium motion */
+@media (prefers-reduced-motion: no-preference){
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .card img{animation:kenburns 14s ease-in-out infinite alternate}
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.06)}}
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(197,168,128,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none}
+  .btn:hover::after{transform:translateX(120%)}
+  .shot img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .shot:hover img{transform:scale(1.03)}
+}
+</style>
+</head>
+
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Maison, back to top">MAISON</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#showcase">Features</a>
+      <a href="#included">What you get</a>
+      <a href="#gallery">Screenshots</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="#demo-admin">Admin panel</a>
+      <a class="btn btn-solid btn-sm" href="https://maison-luxury-storefront-omega.vercel.app/">Live demo</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="display" data-split>A luxury fashion store, with the back office already built.</h1>
+        <p class="lede">MAISON is a Next.js 15 luxury fashion theme with 360° & AR product pages, an AI stylist, Stripe checkout, three languages and a 30+ module admin console. Deploy it, add your products and start selling — change every word from the panel, no coding required.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="https://maison-luxury-storefront-omega.vercel.app/">Open live demo</a>
+          <a class="btn btn-ghost" href="#demo-admin">Admin panel</a>
+          <a class="btn btn-ghost" href="#showcase">See what's inside</a>
+        </div>
+        <ul class="stack-line" aria-label="Built with">
+          <li>Next.js 15</li><li>TypeScript</li><li>Prisma and PostgreSQL</li><li>Stripe</li><li>AI Stylist</li><li>PWA</li>
+        </ul>
+      </div>
+
+      <div class="stage" id="stage" aria-hidden="true">
+        <figure class="card c1" style="margin:0"><img src="assets/admin-overview.webp" alt="" width="1345" height="1080"></figure>
+        <figure class="card c2" style="margin:0"><img src="assets/product.webp" alt="" width="1345" height="1080"></figure>
+        <figure class="card c3" style="margin:0"><img src="assets/hero.webp" alt="" width="1345" height="1080"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase -->
+  <section class="block" id="showcase">
+    <div class="wrap">
+      <div class="showcase-head">
+        <h2 class="title">Storefront, checkout and back office in one codebase.</h2>
+        <p class="sub">Scroll through the parts a boutique needs to sell online and run day to day.</p>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="steps" id="steps">
+
+          <article class="step" data-i="0">
+            <h3>A storefront that looks like a boutique</h3>
+            <p>Sixteen editorial homepage sections — hero film, lookbook, craftsmanship film, client notes and journal — set the tone, and every section can be re-ordered from the admin.</p>
+            <ul><li>16 editorial sections, layout builder</li><li>Light and dark mode</li><li>Mobile drawer navigation</li></ul>
+            <img class="step-img" src="assets/hero.webp" alt="Maison storefront hero on desktop and phone" loading="lazy" width="1345" height="1080">
+          </article>
+
+          <article class="step" data-i="1">
+            <h3>Shop pages that help people find things</h3>
+            <p>Visitors narrow down the catalog by category, price and rating without a page reload, and smart search understands English, Bengali and Arabic.</p>
+            <ul><li>Smart search: synonyms, typos, voice</li><li>Price slider and rating filter</li><li>Quick add to bag</li></ul>
+            <img class="step-img" src="assets/shop-page.webp" alt="Maison shop page with filters" loading="lazy" width="1345" height="1080">
+          </article>
+
+          <article class="step" data-i="2">
+            <h3>Product pages with 360° and AR</h3>
+            <p>Shoppers spin a product through a full 360°, place it in their room with Web AR, and preview gold-stamped monogram initials live. No app to install.</p>
+            <ul><li>360° studio viewer</li><li>Web-AR on iOS and Android</li><li>Monogram preview, made-to-measure, gift wrap</li></ul>
+            <img class="step-img" src="assets/product.webp" alt="Product page with 360 degree viewer and AR" loading="lazy" width="1345" height="1080">
+          </article>
+
+          <article class="step" data-i="3">
+            <h3>An AI stylist in your customer's language</h3>
+            <p>The AI Stylist and AI Curator answer shoppers in English, Bengali or Arabic from your live catalog — with a free Gemini key, or the smart built-in engine without one.</p>
+            <ul><li>Co-shopping AI stylist lounge</li><li>Product-page AI Curator cards</li><li>No paid AI plan required</li></ul>
+            <img class="step-img" src="assets/ai-curator.webp" alt="Maison AI Curator chat" loading="lazy" width="1345" height="1080">
+          </article>
+
+          <article class="step" data-i="4">
+            <h3>Checkout that is hard to get wrong</h3>
+            <p>Totals are calculated on the server, so prices can't be changed in the browser. Stripe takes cards, and bank wire and wallet balance are built in.</p>
+            <ul><li>Stripe checkout with webhook settlement</li><li>Free-shipping progress bar and coupons</li><li>Cashback credited to the wallet on delivery</li></ul>
+            <img class="step-img" src="assets/cart-checkout.webp" alt="Mobile cart drawer and checkout" loading="lazy" width="1345" height="1080">
+          </article>
+
+          <article class="step" data-i="5">
+            <h3>A back office with 30+ modules</h3>
+            <p>Products, orders, coupons, content and store settings live in one dashboard behind role-based access. Change every word from the panel — no coding required.</p>
+            <ul><li>Order flow from Ordered to Delivered</li><li>Printable invoices and parcel slips</li><li>Layout builder, hero slider and FAQ editors</li></ul>
+            <img class="step-img" src="assets/admin-overview.webp" alt="Maison admin dashboard" loading="lazy" width="1345" height="1080">
+          </article>
+
+          <article class="step" data-i="6">
+            <h3>Installs on a phone, and runs from one</h3>
+            <p>The storefront is an installable PWA that keeps working offline. The admin is laid out for a phone screen too.</p>
+            <ul><li>Add to home screen with an offline shell</li><li>Manage orders and stock on mobile</li><li>Live updates with Supabase Realtime</li></ul>
+            <img class="step-img" src="assets/mobile-features.webp" alt="Maison installed as a mobile app" loading="lazy" width="1345" height="1080">
+          </article>
+
+          <article class="step" data-i="7">
+            <h3>English, Bengali and Arabic, with real RTL</h3>
+            <p>Customers switch language from the header. Arabic mirrors the whole layout, from drawers to product grids.</p>
+            <ul><li>EN, BN and AR dictionaries</li><li>Fully mirrored right-to-left layout</li><li>Currency formatted for the region</li></ul>
+            <img class="step-img" src="assets/arabic-rtl.webp" alt="Maison in Arabic with right-to-left layout" loading="lazy" width="1345" height="1080">
+          </article>
+
+        </div>
+
+        <div class="stage-wrap" aria-hidden="true">
+          <div class="frame" id="frame">
+            <img class="on" src="assets/hero.webp" alt="" width="1345" height="1080">
+            <img src="assets/shop-page.webp" alt="" width="1345" height="1080">
+            <img src="assets/product.webp" alt="" width="1345" height="1080">
+            <img src="assets/ai-curator.webp" alt="" width="1345" height="1080">
+            <img src="assets/cart-checkout.webp" alt="" width="1345" height="1080">
+            <img src="assets/admin-overview.webp" alt="" width="1345" height="1080">
+            <img src="assets/mobile-features.webp" alt="" width="1345" height="1080">
+            <img src="assets/arabic-rtl.webp" alt="" width="1345" height="1080">
+          </div>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statement -->
+  <section class="statement-sec">
+    <div class="wrap">
+      <p class="statement">
+        <b data-count="30" data-suffix="+">30+</b> admin modules, <b data-count="49">49</b> API routes and <b data-count="3">3</b> languages in one codebase you own.
+      </p>
+    </div>
+  </section>
+
+  <!-- What you get -->
+  <section class="block incl" id="included">
+    <div class="wrap incl-grid">
+      <div>
+        <h2 class="title">What you receive after purchase.</h2>
+        <p class="sub">Everything needed to run Maison on your own hosting, with the source and the documentation to change it.</p>
+      </div>
+      <dl>
+        <div class="row"><dt>Source code</dt><dd>Next.js 15 App Router, TypeScript and Tailwind CSS, organised by feature.</dd></div>
+        <div class="row"><dt>Database</dt><dd>Prisma schema, plain SQL schema and demo seed data for PostgreSQL.</dd></div>
+        <div class="row"><dt>Deployment</dt><dd>Ready for Vercel, with a Dockerfile and compose file for your own server.</dd></div>
+        <div class="row"><dt>Documentation</dt><dd>A step-by-step setup guide, API reference, database diagram and deployment notes.</dd></div>
+        <div class="row"><dt>Integrations</dt><dd>Stripe, Supabase, Google sign-in, Resend email, Telegram order alerts and Upstash rate limiting.</dd></div>
+        <div class="row"><dt>Tests</dt><dd>Jest unit tests and Playwright end-to-end tests.</dd></div>
+        <div class="row"><dt>Licence &amp; price</dt><dd>Single-site licence, $129 — full source code included.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="block" id="gallery" style="padding-top:0">
+    <div class="wrap gal-head">
+      <h2 class="title">More from the demo.</h2>
+      <div class="gal-ctl">
+        <button type="button" id="prev" aria-label="Previous screenshots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" id="next" aria-label="Next screenshots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Screenshot gallery">
+      <button class="shot" type="button"><img src="assets/cover.webp" alt="MAISON cover" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/hero.webp" alt="Storefront hero" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/new-collection.webp" alt="New collection" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/categories.webp" alt="Curated categories" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/lookbook.webp" alt="The Maison Lookbook" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/seasonal.webp" alt="Seasonal edit" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/trending.webp" alt="Trending now" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/journal.webp" alt="The Maison Journal" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/product.webp" alt="Product page" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/mix-match.webp" alt="Mix and match" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/mobile-features.webp" alt="360, monogram, AI curator and cart on mobile" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/admin-overview.webp" alt="Admin console overview" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/admin-products.webp" alt="Admin products" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/theme-options.webp" alt="Theme options" loading="lazy" width="1600" height="900"></button>
+      <button class="shot" type="button"><img src="assets/arabic-rtl.webp" alt="Arabic right-to-left layout" loading="lazy" width="1600" height="900"></button>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final">
+    <div class="wrap">
+      <h2>See it running.</h2>
+      <p>The demo is filled with products and orders, and payments run in Stripe test mode. To complete a checkout, use card <code>4242 4242 4242 4242</code> with any future expiry and any CVC.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1.25rem;margin-top:2rem;text-align:left">
+        <div style="padding:1.75rem;border:1px solid var(--line);border-radius:18px;background:rgba(20,20,20,.5)">
+          <span style="font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze);font-weight:700;display:block;margin-bottom:.6rem">Demo 1 &middot; View only</span>
+          <h3 style="margin:0 0 .6rem;font-size:1.35rem">Real Storefront Demo</h3>
+          <p style="margin:0 0 1rem;color:var(--mute);font-size:.9rem;line-height:1.6">The production-ready design exactly as your customers will see it. Browse, search and check out with the Stripe test card. This copy cannot be edited &mdash; the admin panel is locked and no login is shared, so it always looks perfect.</p>
+          <ul style="margin:0 0 1.25rem;padding-left:1.1rem;color:var(--mute);font-size:.86rem;line-height:1.7">
+            <li>16 editorial homepage sections</li>
+            <li>360&deg; &amp; AR product pages, AI Stylist</li>
+            <li>Admin panel: <strong style="color:var(--bone)">not accessible</strong></li>
+          </ul>
+          <a class="btn btn-solid" href="https://maison-luxury-storefront-omega.vercel.app/">View Real Storefront</a>
+        </div>
+        <div id="demo-admin" style="padding:1.75rem;border:1px solid var(--bronze);border-radius:18px;background:rgba(20,20,20,.5);scroll-margin-top:96px">
+          <span style="font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze);font-weight:700;display:block;margin-bottom:.6rem">Demo 2 &middot; Full access</span>
+          <h3 style="margin:0 0 .6rem;font-size:1.35rem">Admin Demo</h3>
+          <p style="margin:0 0 1rem;color:var(--mute);font-size:.9rem;line-height:1.6">Test every feature yourself on a separate editable copy. One-click sign-in, no typing: press <strong style="color:var(--bone)">Login as Admin</strong> for the full 30+ module panel, or <strong style="color:var(--bone)">Login as Customer</strong> for the account area. Because visitors can edit this demo, its data may look messy &mdash; changes here do not appear in the Real Storefront Demo.</p>
+          <ul style="margin:0 0 1.25rem;padding-left:1.1rem;color:var(--mute);font-size:.86rem;line-height:1.7">
+            <li>Products, orders, coupons, settings</li>
+            <li>Layout builder &amp; UI Strings editor</li>
+            <li>Admin panel: <strong style="color:var(--bone)">fully open to test</strong></li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:.6rem"><a class="btn btn-solid" href="https://maison-luxury-fashion-one.vercel.app/login">Try Admin Panel</a><a class="btn btn-ghost" href="https://maison-luxury-fashion-one.vercel.app/">View Editable Demo</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="brand" style="font-size:1.1rem">MAISON</span>
+    <span>Version 1.9.0. Single-site licence — $129.</span>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Screenshot preview"><img alt=""><button type="button" aria-label="Close preview">×</button></dialog>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Split hero headline into words for the rise-in */
+  document.querySelectorAll('[data-split]').forEach(function(el){
+    var words = el.textContent.trim().split(/\s+/);
+    el.setAttribute('aria-label', el.textContent.trim());
+    el.innerHTML = words.map(function(w,i){
+      return '<span class="w" aria-hidden="true"><span style="--i:'+i+'">'+w+'</span></span>';
+    }).join(' ');
+  });
+
+  /* Nav background after scroll; hides scrolling down, returns scrolling up.
+     Kept pinned briefly after an in-page anchor click so it doesn't run away
+     while the browser is smooth-scrolling to the target section. */
+  var nav = document.getElementById('nav');
+  var lastY = window.scrollY;
+  var pinNav = false;
+  [].slice.call(document.querySelectorAll('.nav-links a')).forEach(function(a){
+    a.addEventListener('click', function(){
+      pinNav = true;
+      setTimeout(function(){ pinNav = false; }, 1200);
+    });
+  });
+  function onScroll(){
+    var y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 24);
+    if(!reduce) nav.classList.toggle('nav-hidden', !pinNav && y > 140 && y > lastY);
+    else nav.classList.remove('nav-hidden');
+    lastY = y;
+  }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* Hero card parallax, eased toward the pointer */
+  var stage = document.getElementById('stage');
+  if(stage && !reduce && window.matchMedia('(hover:hover)').matches){
+    var tx=0, ty=0, cx=0, cy=0, raf=0;
+    function tick(){
+      cx += (tx-cx)*.08; cy += (ty-cy)*.08;
+      stage.style.setProperty('--mx', cx.toFixed(2)+'px');
+      stage.style.setProperty('--my', cy.toFixed(2)+'px');
+      raf = (Math.abs(tx-cx)>.05 || Math.abs(ty-cy)>.05) ? requestAnimationFrame(tick) : 0;
+    }
+    window.addEventListener('pointermove', function(e){
+      tx = (e.clientX/window.innerWidth - .5) * -26;
+      ty = (e.clientY/window.innerHeight - .5) * -20;
+      if(!raf) raf = requestAnimationFrame(tick);
+    }, {passive:true});
+  }
+
+  /* Showcase: sync active step, screenshot and dots */
+  var steps = [].slice.call(document.querySelectorAll('.step'));
+  var shots = [].slice.call(document.querySelectorAll('#frame img'));
+  var dots = document.getElementById('dots');
+  steps.forEach(function(s,i){
+    var b = document.createElement('button');
+    b.type='button'; b.setAttribute('aria-label','Show: '+s.querySelector('h3').textContent);
+    b.addEventListener('click', function(){ s.scrollIntoView({behavior: reduce?'auto':'smooth', block:'center'}); });
+    dots.appendChild(b);
+  });
+  var dotBtns = [].slice.call(dots.children);
+  function setActive(i){
+    steps.forEach(function(s,k){ s.classList.toggle('on', k===i); });
+    shots.forEach(function(s,k){ s.classList.toggle('on', k===i); });
+    dotBtns.forEach(function(d,k){ d.classList.toggle('on', k===i); });
+  }
+  setActive(0);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting) setActive(+en.target.dataset.i); });
+    }, {rootMargin:'-45% 0px -45% 0px'});
+    steps.forEach(function(s){ io.observe(s); });
+  }
+
+  /* Count-up numbers */
+  var counters = [].slice.call(document.querySelectorAll('[data-count]'));
+  function run(el){
+    var end = +el.dataset.count, suffix = el.dataset.suffix || '';
+    if(reduce){ el.textContent = end+suffix; return; }
+    var t0 = performance.now(), dur = 1500;
+    (function step(t){
+      var p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(end*e)+suffix;
+      if(p<1) requestAnimationFrame(step);
+    })(t0);
+  }
+  if('IntersectionObserver' in window){
+    var co = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ run(en.target); co.unobserve(en.target); } });
+    }, {threshold:.6});
+    counters.forEach(function(c){ c.textContent = '0'+(c.dataset.suffix||''); co.observe(c); });
+  }
+
+  /* Gallery arrows */
+  var track = document.getElementById('track');
+  function slide(dir){ track.scrollBy({left: dir*track.clientWidth*.8, behavior: reduce?'auto':'smooth'}); }
+  document.getElementById('prev').addEventListener('click', function(){ slide(-1); });
+  document.getElementById('next').addEventListener('click', function(){ slide(1); });
+  track.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'){ slide(1); } else if(e.key==='ArrowLeft'){ slide(-1); }
+  });
+
+  /* Lightbox */
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.shot').forEach(function(b){
+    b.addEventListener('click', function(){
+      var im = b.querySelector('img'); lbImg.src = im.src; lbImg.alt = im.alt;
+      if(lb.showModal) lb.showModal();
+    });
+  });
+  lb.querySelector('button').addEventListener('click', function(){ lb.close(); });
+  lb.addEventListener('click', function(e){ if(e.target===lb) lb.close(); });
+})();
+</script>
+
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.showcase-head,.step,.statement,.incl-grid>div,.row,.gal-head,.final .wrap,footer .foot');
+  els.forEach(function(el){el.classList.add('rv')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
