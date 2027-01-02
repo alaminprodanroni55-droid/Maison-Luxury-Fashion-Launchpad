@@ -175,6 +175,7 @@ dialog#lb button{position:absolute;top:8px;right:8px;width:44px;height:44px;bord
 footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);font-size:.9375rem}
 .foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
 
+@media (max-width:640px){.nav-cta .btn-ghost:first-child{display:none}.nav-cta .btn{white-space:nowrap;padding:0 .9rem;font-size:.85rem;min-height:38px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
@@ -209,7 +210,8 @@ footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);
     </nav>
     <div class="nav-cta">
       <a class="btn btn-ghost btn-sm" href="#demo-admin">Admin panel</a>
-      <a class="btn btn-solid btn-sm" href="https://maison-luxury-storefront-omega.vercel.app/">Live demo</a>
+      <a class="btn btn-ghost btn-sm" href="https://maison-luxury-fashion-one.vercel.app/?view=real">Live demo</a>
+      
     </div>
   </div>
 </header>
@@ -223,7 +225,8 @@ footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);
         <h1 class="display" data-split>A luxury fashion store, with the back office already built.</h1>
         <p class="lede">MAISON is a Next.js 15 luxury fashion theme with 360° & AR product pages, an AI stylist, Stripe checkout, three languages and a 30+ module admin console. Deploy it, add your products and start selling — change every word from the panel, no coding required.</p>
         <div class="cta-row">
-          <a class="btn btn-solid" href="https://maison-luxury-storefront-omega.vercel.app/">Open live demo</a>
+          
+          <a class="btn btn-ghost" href="https://maison-luxury-fashion-one.vercel.app/?view=real">Open live demo</a>
           <a class="btn btn-ghost" href="#demo-admin">Admin panel</a>
           <a class="btn btn-ghost" href="#showcase">See what's inside</a>
         </div>
@@ -253,15 +256,15 @@ footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);
 
           <article class="step" data-i="0">
             <h3>A storefront that looks like a boutique</h3>
-            <p>Sixteen editorial homepage sections — hero film, lookbook, craftsmanship film, client notes and journal — set the tone, and every section can be re-ordered from the admin.</p>
-            <ul><li>16 editorial sections, layout builder</li><li>Light and dark mode</li><li>Mobile drawer navigation</li></ul>
+            <p>Ten editorial sections by default — hero, categories, new collection, lookbook, best sellers, journal and private list — with six more ready in the layout builder. Every section can be re-ordered from the admin.</p>
+            <ul><li>10 sections by default, 16 in the layout builder</li><li>Light and dark mode</li><li>Mobile drawer navigation</li></ul>
             <img class="step-img" src="assets/hero.webp" alt="Maison storefront hero on desktop and phone" loading="lazy" width="1345" height="1080">
           </article>
 
           <article class="step" data-i="1">
             <h3>Shop pages that help people find things</h3>
             <p>Visitors narrow down the catalog by category, price and rating without a page reload, and smart search understands English, Bengali and Arabic.</p>
-            <ul><li>Smart search: synonyms, typos, voice</li><li>Price slider and rating filter</li><li>Quick add to bag</li></ul>
+            <ul><li>Smart search: synonyms, typos, voice</li><li>Price slider and rating filter</li><li>Quick add to bag</li><li>Readable product URLs, e.g. /product/the-sculpted-wool-coat</li></ul>
             <img class="step-img" src="assets/shop-page.webp" alt="Maison shop page with filters" loading="lazy" width="1345" height="1080">
           </article>
 
@@ -275,21 +278,21 @@ footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);
           <article class="step" data-i="3">
             <h3>An AI stylist in your customer's language</h3>
             <p>The AI Stylist and AI Curator answer shoppers in English, Bengali or Arabic from your live catalog — with a free Gemini key, or the smart built-in engine without one.</p>
-            <ul><li>Co-shopping AI stylist lounge</li><li>Product-page AI Curator cards</li><li>No paid AI plan required</li></ul>
+            <ul><li>Co-shopping AI stylist lounge</li><li>AI Curator on every page, with product cards</li><li>No paid AI plan required</li></ul>
             <img class="step-img" src="assets/ai-curator.webp" alt="Maison AI Curator chat" loading="lazy" width="1345" height="1080">
           </article>
 
           <article class="step" data-i="4">
             <h3>Checkout that is hard to get wrong</h3>
-            <p>Totals are calculated on the server, so prices can't be changed in the browser. Stripe takes cards, and bank wire and wallet balance are built in.</p>
-            <ul><li>Stripe checkout with webhook settlement</li><li>Free-shipping progress bar and coupons</li><li>Cashback credited to the wallet on delivery</li></ul>
+            <p>Totals are calculated on the server, so prices can't be changed in the browser. Stripe takes cards, bank wire and wallet balance are built in — and customers can order on WhatsApp, from the product page or at checkout.</p>
+            <ul><li>Stripe checkout with webhook settlement</li><li>Free-shipping progress bar and coupons</li><li>Order on WhatsApp, per product or at checkout</li><li>Cashback credited to the wallet on delivery</li></ul>
             <img class="step-img" src="assets/cart-checkout.webp" alt="Mobile cart drawer and checkout" loading="lazy" width="1345" height="1080">
           </article>
 
           <article class="step" data-i="5">
             <h3>A back office with 30+ modules</h3>
-            <p>Products, orders, coupons, content and store settings live in one dashboard behind role-based access. Change every word from the panel — no coding required.</p>
-            <ul><li>Order flow from Ordered to Delivered</li><li>Printable invoices and parcel slips</li><li>Layout builder, hero slider and FAQ editors</li></ul>
+            <p>Products, orders, coupons, content and store settings live in one dashboard behind Admin &amp; Moderator staff roles, with a Media Library for every uploaded file. Change every word from the panel — no coding required.</p>
+            <ul><li>Order flow from Ordered to Delivered</li><li>Printable invoices and parcel slips</li><li>Layout builder, hero slider and FAQ editors</li><li>Admin &amp; Moderator roles, Media Library</li></ul>
             <img class="step-img" src="assets/admin-overview.webp" alt="Maison admin dashboard" loading="lazy" width="1345" height="1080">
           </article>
 
@@ -345,11 +348,11 @@ footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);
       <dl>
         <div class="row"><dt>Source code</dt><dd>Next.js 15 App Router, TypeScript and Tailwind CSS, organised by feature.</dd></div>
         <div class="row"><dt>Database</dt><dd>Prisma schema, plain SQL schema and demo seed data for PostgreSQL.</dd></div>
-        <div class="row"><dt>Deployment</dt><dd>Ready for Vercel, with a Dockerfile and compose file for your own server.</dd></div>
+        <div class="row"><dt>Deployment</dt><dd>Ready for Vercel (Node 22) — database migrations run automatically on deploy. Dockerfile and compose file included for your own server.</dd></div>
         <div class="row"><dt>Documentation</dt><dd>A step-by-step setup guide, API reference, database diagram and deployment notes.</dd></div>
         <div class="row"><dt>Integrations</dt><dd>Stripe, Supabase, Google sign-in, Resend email, Telegram order alerts and Upstash rate limiting.</dd></div>
         <div class="row"><dt>Tests</dt><dd>Jest unit tests and Playwright end-to-end tests.</dd></div>
-        <div class="row"><dt>Licence &amp; price</dt><dd>Single-site licence, $129 — full source code included.</dd></div>
+        <div class="row"><dt>Licence &amp; price</dt><dd>Single-site licence, $129 — full source code included. </dd></div>
       </dl>
     </div>
   </section>
@@ -389,26 +392,26 @@ footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);
       <p>The demo is filled with products and orders, and payments run in Stripe test mode. To complete a checkout, use card <code>4242 4242 4242 4242</code> with any future expiry and any CVC.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1.25rem;margin-top:2rem;text-align:left">
         <div style="padding:1.75rem;border:1px solid var(--line);border-radius:18px;background:rgba(20,20,20,.5)">
-          <span style="font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze);font-weight:700;display:block;margin-bottom:.6rem">Demo 1 &middot; View only</span>
-          <h3 style="margin:0 0 .6rem;font-size:1.35rem">Real Storefront Demo</h3>
-          <p style="margin:0 0 1rem;color:var(--mute);font-size:.9rem;line-height:1.6">The production-ready design exactly as your customers will see it. Browse, search and check out with the Stripe test card. This copy cannot be edited &mdash; the admin panel is locked and no login is shared, so it always looks perfect.</p>
+          <span style="font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze);font-weight:700;display:block;margin-bottom:.6rem">One demo &middot; Real store look</span>
+          <h3 style="margin:0 0 .6rem;font-size:1.35rem">Real Store Look</h3>
+          <p style="margin:0 0 1rem;color:var(--mute);font-size:.9rem;line-height:1.6">The store exactly as your customers will see it: the 10-section homepage a fresh MAISON store starts with, categories right after the hero. Browse, search and check out with the Stripe test card.</p>
           <ul style="margin:0 0 1.25rem;padding-left:1.1rem;color:var(--mute);font-size:.86rem;line-height:1.7">
-            <li>16 editorial homepage sections</li>
+            <li>10-section real-store homepage</li>
             <li>360&deg; &amp; AR product pages, AI Stylist</li>
-            <li>Admin panel: <strong style="color:var(--bone)">not accessible</strong></li>
+            <li>Switch to All Features on the same demo</li>
           </ul>
-          <a class="btn btn-solid" href="https://maison-luxury-storefront-omega.vercel.app/">View Real Storefront</a>
+          <a class="btn btn-solid" href="https://maison-luxury-fashion-one.vercel.app/?view=real">View Real Store Look</a>
         </div>
         <div id="demo-admin" style="padding:1.75rem;border:1px solid var(--bronze);border-radius:18px;background:rgba(20,20,20,.5);scroll-margin-top:96px">
-          <span style="font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze);font-weight:700;display:block;margin-bottom:.6rem">Demo 2 &middot; Full access</span>
-          <h3 style="margin:0 0 .6rem;font-size:1.35rem">Admin Demo</h3>
-          <p style="margin:0 0 1rem;color:var(--mute);font-size:.9rem;line-height:1.6">Test every feature yourself on a separate editable copy. One-click sign-in, no typing: press <strong style="color:var(--bone)">Login as Admin</strong> for the full 30+ module panel, or <strong style="color:var(--bone)">Login as Customer</strong> for the account area. Because visitors can edit this demo, its data may look messy &mdash; changes here do not appear in the Real Storefront Demo.</p>
+          <span style="font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze);font-weight:700;display:block;margin-bottom:.6rem">Same demo &middot; All features + Admin</span>
+          <h3 style="margin:0 0 .6rem;font-size:1.35rem">All Features &amp; Admin Panel</h3>
+          <p style="margin:0 0 1rem;color:var(--mute);font-size:.9rem;line-height:1.6">See all 16 homepage sections and explore the full 30+ module Admin Panel with one-click sign-in: press <strong style="color:var(--bone)">Login as Admin</strong>, <strong style="color:var(--bone)">Login as Moderator</strong> or <strong style="color:var(--bone)">Login as Customer</strong>. The public demo Admin and Moderator are read-only, so it always stays clean &mdash; in your own store, every word and setting is yours to change from the panel, no coding required.</p>
           <ul style="margin:0 0 1.25rem;padding-left:1.1rem;color:var(--mute);font-size:.86rem;line-height:1.7">
             <li>Products, orders, coupons, settings</li>
-            <li>Layout builder &amp; UI Strings editor</li>
-            <li>Admin panel: <strong style="color:var(--bone)">fully open to test</strong></li>
+            <li>Layout builder, UI Strings editor, Media Library</li><li>Admin &amp; Moderator staff roles to explore</li>
+            <li>Admin panel: <strong style="color:var(--bone)">read-only demo, fully yours after purchase</strong></li>
           </ul>
-          <div style="display:flex;flex-wrap:wrap;gap:.6rem"><a class="btn btn-solid" href="https://maison-luxury-fashion-one.vercel.app/login">Try Admin Panel</a><a class="btn btn-ghost" href="https://maison-luxury-fashion-one.vercel.app/">View Editable Demo</a></div>
+          <div style="display:flex;flex-wrap:wrap;gap:.6rem"><a class="btn btn-solid" href="https://maison-luxury-fashion-one.vercel.app/login">Try Admin Panel</a><a class="btn btn-ghost" href="https://maison-luxury-fashion-one.vercel.app/?view=full">View All 16 Sections</a></div>
         </div>
       </div>
     </div>
@@ -418,7 +421,7 @@ footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);
 <footer>
   <div class="wrap foot">
     <span class="brand" style="font-size:1.1rem">MAISON</span>
-    <span>Version 1.9.0. Single-site licence — $129.</span>
+    <span>Version 1.10.0. Single-site licence — $129. </span>
   </div>
 </footer>
 
@@ -549,5 +552,7 @@ footer{border-top:1px solid var(--line);padding-block:2.25rem;color:var(--mute);
   els.forEach(function(el){io.observe(el)});
 })();
 </script>
+
+
 </body>
 </html>
